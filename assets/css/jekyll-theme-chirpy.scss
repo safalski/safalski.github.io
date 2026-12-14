@@ -1,0 +1,37 @@
+---
+---
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+/* sidebar follows the main background in every mode */
+html {
+  --sidebar-bg: var(--main-bg);
+}
+
+#sidebar {
+  background: var(--main-bg);
+}
+
+#sidebar ul li.nav-item.active .nav-link {
+  background-color: transparent;
+  color: var(--text-color);
+  font-weight: bold;
+}
+
+#sidebar ul li.nav-item a.nav-link:hover {
+  background-color: var(--sidebar-hover-bg);
+  color: var(--text-color);
+  font-weight: bold;
+}
+
+#sidebar .sidebar-bottom {
+  padding-left: 3.8rem;
+  padding-right: 1rem;
+  margin-bottom: 1.5rem;
+}
